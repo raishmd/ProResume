@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { ResumeData } from './types';
-import { renderStyle1, renderStyle2, renderStyle4 } from './lib/renderer';
+import { renderStyle1, renderStyle2, renderStyle4, renderStyle5 } from './lib/renderer';
 import { STYLES_CONFIG, StyleConfig } from './lib/styles-config';
 
 const UI_TRANSLATIONS: Record<string, any> = {
@@ -149,6 +149,7 @@ export default function ResumeEditor() {
     "1": STYLES_CONFIG["1"].defaultData,
     "2": STYLES_CONFIG["2"].defaultData,
     "4": STYLES_CONFIG["4"].defaultData,
+    "5": STYLES_CONFIG["5"].defaultData,
   });
 
   const [currentStyleId, setCurrentStyleId] = useState<string>("4");
@@ -192,6 +193,7 @@ export default function ResumeEditor() {
     if (currentStyleId === "1") html = renderStyle1(currentData, lang);
     else if (currentStyleId === "2") html = renderStyle2(currentData, lang);
     else if (currentStyleId === "4") html = renderStyle4(currentData, lang);
+    else if (currentStyleId === "5") html = renderStyle5(currentData, lang);
 
     iframes.forEach(iframe => {
       if (!iframe) return;

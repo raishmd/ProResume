@@ -161,5 +161,49 @@ export const STYLES_CONFIG: Record<string, StyleConfig> = {
                 { name: "German", proficiency: "B1" }
             ]
         }
+    },
+    "5": {
+        id: "5",
+        name: "Elegant Gold (Matthew)",
+        features: {
+            hasWebsite: true,
+            hasAchievements: false,
+            hasReferences: false,
+            hasProfessionalTechnicalSkills: false,
+        },
+        defaultData: {
+            personalInfo: {
+                name: "Smith Matthew",
+                title: "UX Designer",
+                email: "youremail@email.com",
+                phone: "+1 123 456 7890",
+                location: "Country, City, Zip",
+                website: "www.website.com"
+            },
+            about: "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries.",
+            experience: [
+                {
+                    title: "Senior UX Designer",
+                    company: "Design Studio",
+                    date: "2020 - Present",
+                    description: ["Lorem ipsum is simply dummy text of the printing and typesetting industry.", "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."]
+                }
+            ],
+            education: [
+                {
+                    degree: "B.A. in Design",
+                    school: "University of Arts",
+                    date: "2016 - 2020"
+                }
+            ],
+            skills: [
+                { name: "UX Design", level: "Expert" },
+                { name: "UI Design", level: "Expert" },
+                { name: "Figma", level: "Advanced" }
+            ],
+            languages: [
+                { name: "English", proficiency: "Native" }
+            ]
+        }
     }
 };
