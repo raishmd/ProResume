@@ -13,12 +13,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ProResume | Professional Resume Builder",
+  title: "urproresume | Professional Resume Builder",
   description: "Create stunning, professional resumes in minutes with our interactive builder.",
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "ProResume",
+    title: "urproresume",
   },
 };
 

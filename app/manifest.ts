@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: 'ProResume | Professional Resume Builder',
-        short_name: 'ProResume',
+        name: 'urproresume | Professional Resume Builder',
+        short_name: 'urproresume',
         description: 'Create stunning, professional resumes in minutes with our interactive builder.',
         start_url: '/',
         display: 'standalone',

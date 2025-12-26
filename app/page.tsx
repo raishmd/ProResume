@@ -5,10 +5,10 @@ import { ResumeData } from './types';
 import { renderStyle1, renderStyle2, renderStyle3, renderStyle4 } from './lib/renderer';
 import { STYLES_CONFIG, StyleConfig } from './lib/styles-config';
 
-const UI_TRANSLATIONS: Record<string, any> = {
+const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
   EN: {
-    title: "ProResume",
-    subtitle: "Builder v2.0",
+    title: "urproresume",
+    subtitle: "Professional Resume Builder",
     print: "Print Resume",
     downloadPdf: "Download PDF",
     downloadDocx: "Download DOCX",
@@ -54,8 +54,8 @@ const UI_TRANSLATIONS: Record<string, any> = {
     activities: "Activities",
   },
   FR: {
-    title: "ProResume",
-    subtitle: "Constructeur v2.0",
+    title: "urproresume",
+    subtitle: "Créateur de CV Professionnel",
     print: "Imprimer le CV",
     downloadPdf: "Télécharger PDF",
     downloadDocx: "Télécharger DOCX",
@@ -101,7 +101,7 @@ const UI_TRANSLATIONS: Record<string, any> = {
     activities: "Activités",
   },
   AR: {
-    title: "برو ريزومي",
+    title: "urproresume",
     subtitle: "مصمم السيرة الذاتية الاحترافي",
     print: "طباعة السيرة الذاتية",
     downloadPdf: "تحميل PDF",
@@ -159,7 +159,14 @@ export default function ResumeEditor() {
 
   const [currentStyleId, setCurrentStyleId] = useState<string>("3");
   const [lang, setLang] = useState<string>("EN");
-  const [darkMode, setDarkMode] = useState<boolean>(false);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const savedTheme = localStorage.getItem('theme');
+      return savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+    return false;
+  });
+
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [zoom, setZoom] = useState<number>(0.6);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -168,13 +175,10 @@ export default function ResumeEditor() {
   const currentConfig = STYLES_CONFIG[currentStyleId];
 
   useEffect(() => {
-    // Initialize dark mode from system preference or localStorage
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      setDarkMode(true);
+    if (darkMode) {
       document.documentElement.classList.add('dark');
     }
-  }, []);
+  }, [darkMode]);
 
   const toggleDarkMode = () => {
     const newDarkMode = !darkMode;
@@ -187,14 +191,6 @@ export default function ResumeEditor() {
       localStorage.setItem('theme', 'light');
     }
   };
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      updatePreview();
-    }, 400); // Debounce preview updates by 400ms
-
-    return () => clearTimeout(timer);
-  }, [stylesData, currentStyleId, lang]);
 
   const updatePreview = () => {
     const iframes = [iframeRef.current, document.getElementById('mobile-iframe') as HTMLIFrameElement];
@@ -216,6 +212,14 @@ export default function ResumeEditor() {
     });
   };
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      updatePreview();
+    }, 400); // Debounce preview updates by 400ms
+
+    return () => clearTimeout(timer);
+  }, [stylesData, currentStyleId, lang]);
+
   const handlePersonalInfoChange = (field: string, value: string) => {
     setStylesData(prev => ({
       ...prev,
@@ -233,8 +237,8 @@ export default function ResumeEditor() {
     }));
   };
 
-  const handleArrayChange = (section: keyof ResumeData, index: number, field: string, value: any) => {
-    const sectionArray = currentData[section] as any[];
+  const handleArrayChange = (section: keyof ResumeData, index: number, field: string, value: unknown) => {
+    const sectionArray = (currentData[section] as unknown) as Record<string, unknown>[];
     if (!sectionArray) return;
 
     const newArray = [...sectionArray];
@@ -252,8 +256,8 @@ export default function ResumeEditor() {
     }));
   };
 
-  const addItem = (section: keyof ResumeData, template: any) => {
-    const sectionArray = currentData[section] as any[];
+  const addItem = (section: keyof ResumeData, template: Record<string, unknown>) => {
+    const sectionArray = (currentData[section] as unknown) as Record<string, unknown>[];
     setStylesData(prev => ({
       ...prev,
       [currentStyleId]: {
@@ -264,7 +268,7 @@ export default function ResumeEditor() {
   };
 
   const removeItem = (section: keyof ResumeData, index: number) => {
-    const sectionArray = currentData[section] as any[];
+    const sectionArray = (currentData[section] as unknown) as unknown[];
     setStylesData(prev => ({
       ...prev,
       [currentStyleId]: {
@@ -283,19 +287,19 @@ export default function ResumeEditor() {
       {/* Mobile Header */}
       <header className="lg:hidden flex items-center justify-between p-4 bg-card border-b border-border z-20">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg">
-            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </div>
-          <h1 className="text-lg font-bold text-foreground">{UI_TRANSLATIONS[lang].title}</h1>
+          <h1 className="text-xl font-black text-foreground tracking-tighter">urproresume</h1>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={toggleDarkMode} className="p-2 rounded-lg bg-secondary text-foreground hover:bg-accent transition-colors">
+          <button onClick={toggleDarkMode} className="p-2 rounded-lg bg-primary text-white hover:opacity-90 transition-colors shadow-sm">
             {darkMode ? (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                <circle cx="12" cy="12" r="5" />
+                <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+              </svg>
             ) : (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
             )}
           </button>
           <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="p-2 rounded-lg bg-secondary text-foreground hover:bg-accent transition-colors">
@@ -311,21 +315,21 @@ export default function ResumeEditor() {
         <div className="p-8">
           <div className="hidden lg:flex items-center justify-between mb-10">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg dark:shadow-none">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-foreground tracking-tight">{UI_TRANSLATIONS[lang].title}</h1>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">{UI_TRANSLATIONS[lang].subtitle}</p>
+              <div className="h-10 flex flex-col justify-center">
+                <h1 className="text-2xl font-black text-foreground tracking-tighter leading-none">urproresume</h1>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold mt-1">{UI_TRANSLATIONS[lang].subtitle}</p>
               </div>
             </div>
-            <button onClick={toggleDarkMode} className="p-2 rounded-lg bg-secondary text-foreground hover:bg-accent transition-colors">
+            <button onClick={toggleDarkMode} className="p-2 rounded-lg bg-primary text-white hover:opacity-90 transition-colors shadow-sm">
               {darkMode ? (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                  <circle cx="12" cy="12" r="5" />
+                  <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                </svg>
               ) : (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
               )}
             </button>
           </div>
