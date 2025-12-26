@@ -35,6 +35,17 @@ export interface ReferenceItem {
     email: string;
 }
 
+export interface ProjectItem {
+    title: string;
+    subtitle: string;
+    date: string;
+    description: string;
+}
+
+export interface ActivityItem {
+    name: string;
+}
+
 export interface ResumeData {
     personalInfo: {
         name: string;
@@ -51,4 +62,6 @@ export interface ResumeData {
     languages: LanguageItem[];
     achievements?: AchievementItem[];
     references?: ReferenceItem[];
+    projects?: ProjectItem[];
+    activities?: ActivityItem[];
 }

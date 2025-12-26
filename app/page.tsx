@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { ResumeData } from './types';
-import { renderStyle1, renderStyle2, renderStyle4, renderStyle5 } from './lib/renderer';
+import { renderStyle1, renderStyle2, renderStyle3, renderStyle4 } from './lib/renderer';
 import { STYLES_CONFIG, StyleConfig } from './lib/styles-config';
 
 const UI_TRANSLATIONS: Record<string, any> = {
@@ -35,7 +35,7 @@ const UI_TRANSLATIONS: Record<string, any> = {
     degree: "Degree",
     school: "School/University",
     addEducation: "+ Add Education",
-    skills: "Skills & Expertise",
+    skills: "Skills",
     skillName: "Skill Name",
     level: "Level",
     addSkill: "+ Add Skill",
@@ -50,6 +50,8 @@ const UI_TRANSLATIONS: Record<string, any> = {
     name: "Name",
     addReference: "+ Add Reference",
     preview: "Preview",
+    projects: "Projects",
+    activities: "Activities",
   },
   FR: {
     title: "ProResume",
@@ -80,7 +82,7 @@ const UI_TRANSLATIONS: Record<string, any> = {
     degree: "Diplôme",
     school: "École/Université",
     addEducation: "+ Ajouter une Formation",
-    skills: "Compétences & Expertise",
+    skills: "Compétences",
     skillName: "Nom de la Compétence",
     level: "Niveau",
     addSkill: "+ Ajouter une Compétence",
@@ -95,67 +97,71 @@ const UI_TRANSLATIONS: Record<string, any> = {
     name: "Nom",
     addReference: "+ Ajouter une Référence",
     preview: "Aperçu",
+    projects: "Projets",
+    activities: "Activités",
   },
   AR: {
     title: "برو ريزومي",
-    subtitle: "منشئ السيرة الذاتية v2.0",
+    subtitle: "مصمم السيرة الذاتية الاحترافي",
     print: "طباعة السيرة الذاتية",
     downloadPdf: "تحميل PDF",
     downloadDocx: "تحميل DOCX",
-    config: "الإعدادات",
-    template: "نمط القالب",
+    config: "تخصيص القالب",
+    template: "قالب السيرة الذاتية",
     language: "اللغة",
-    personalDetails: "البيانات الشخصية",
+    personalDetails: "المعلومات الشخصية",
     fullName: "الاسم الكامل",
     professionalTitle: "المسمى الوظيفي",
     email: "البريد الإلكتروني",
     website: "الموقع الإلكتروني",
     phone: "رقم الهاتف",
-    location: "الموقع",
+    location: "العنوان / الموقع",
     summary: "الملخص المهني",
-    aboutMe: "نبذة عني",
-    experience: "الخبرة العملية",
+    aboutMe: "نبذة تعريفية",
+    experience: "الخبرات المهنية",
     items: "عناصر",
     jobTitle: "المسمى الوظيفي",
-    company: "الشركة",
+    company: "الشركة / المؤسسة",
     dateRange: "الفترة الزمنية",
-    description: "الوصف",
-    addExperience: "+ إضافة خبرة",
-    education: "التعليم",
-    degree: "الدرجة العلمية",
-    school: "المدرسة/الجامعة",
-    addEducation: "+ إضافة تعليم",
-    skills: "المهارات والخبرات",
-    skillName: "اسم المهارة",
-    level: "المستوى",
-    addSkill: "+ إضافة مهارة",
-    languages: "اللغات",
-    addLanguage: "+ إضافة لغة",
-    achievements: "الإنجازات",
-    awardTitle: "عنوان الجائزة",
-    organization: "المؤسسة",
+    description: "الوصف والمهام",
+    addExperience: "+ إضافة خبرة مهنية",
+    education: "المؤهلات العلمية",
+    degree: "الدرجة العلمية / التخصص",
+    school: "الجامعة / المؤسسة التعليمية",
+    addEducation: "+ إضافة مؤهل علمي",
+    skills: "المهارات والقدرات",
+    skillName: "المهارة",
+    level: "مستوى الإتقان",
+    addSkill: "+ إضافة مهارة جديدة",
+    languages: "اللغات المتقنة",
+    addLanguage: "+ إضافة لغة جديدة",
+    achievements: "الجوائز والإنجازات",
+    awardTitle: "المسمى / الجائزة",
+    organization: "الجهة المانحة",
     date: "التاريخ",
-    addAchievement: "+ إضافة إنجاز",
-    references: "المراجع",
-    name: "الاسم",
-    addReference: "+ إضافة مرجع",
-    preview: "معاينة",
+    addAchievement: "+ إضافة إنجاز جديد",
+    references: "المعرفون / المراجع",
+    name: "الاسم الكامل",
+    addReference: "+ إضافة مرجع جديد",
+    preview: "معاينة السيرة الذاتية",
+    projects: "المشاريع المنجزة",
+    activities: "الأنشطة الإضافية",
   }
 };
 
 export default function ResumeEditor() {
-  // Store data for each style separately
   const [stylesData, setStylesData] = useState<Record<string, ResumeData>>({
     "1": STYLES_CONFIG["1"].defaultData,
     "2": STYLES_CONFIG["2"].defaultData,
+    "3": STYLES_CONFIG["3"].defaultData,
     "4": STYLES_CONFIG["4"].defaultData,
-    "5": STYLES_CONFIG["5"].defaultData,
   });
 
-  const [currentStyleId, setCurrentStyleId] = useState<string>("4");
+  const [currentStyleId, setCurrentStyleId] = useState<string>("3");
   const [lang, setLang] = useState<string>("EN");
   const [darkMode, setDarkMode] = useState<boolean>(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+  const [zoom, setZoom] = useState<number>(0.6);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const currentData = stylesData[currentStyleId];
@@ -183,7 +189,11 @@ export default function ResumeEditor() {
   };
 
   useEffect(() => {
-    updatePreview();
+    const timer = setTimeout(() => {
+      updatePreview();
+    }, 400); // Debounce preview updates by 400ms
+
+    return () => clearTimeout(timer);
   }, [stylesData, currentStyleId, lang]);
 
   const updatePreview = () => {
@@ -192,8 +202,8 @@ export default function ResumeEditor() {
     let html = "";
     if (currentStyleId === "1") html = renderStyle1(currentData, lang);
     else if (currentStyleId === "2") html = renderStyle2(currentData, lang);
+    else if (currentStyleId === "3") html = renderStyle3(currentData, lang);
     else if (currentStyleId === "4") html = renderStyle4(currentData, lang);
-    else if (currentStyleId === "5") html = renderStyle5(currentData, lang);
 
     iframes.forEach(iframe => {
       if (!iframe) return;
@@ -207,54 +217,61 @@ export default function ResumeEditor() {
   };
 
   const handlePersonalInfoChange = (field: string, value: string) => {
-    setStylesData({
-      ...stylesData,
+    setStylesData(prev => ({
+      ...prev,
       [currentStyleId]: {
-        ...currentData,
-        personalInfo: { ...currentData.personalInfo, [field]: value }
+        ...prev[currentStyleId],
+        personalInfo: { ...prev[currentStyleId].personalInfo, [field]: value }
       }
-    });
+    }));
   };
 
   const handleAboutChange = (value: string) => {
-    setStylesData({
-      ...stylesData,
-      [currentStyleId]: { ...currentData, about: value }
-    });
+    setStylesData(prev => ({
+      ...prev,
+      [currentStyleId]: { ...prev[currentStyleId], about: value }
+    }));
   };
 
   const handleArrayChange = (section: keyof ResumeData, index: number, field: string, value: any) => {
-    const newData = { ...currentData };
-    const array = newData[section] as any[];
+    const sectionArray = currentData[section] as any[];
+    if (!sectionArray) return;
 
-    if (field === "description" && typeof value === "string") {
-      array[index][field] = [value];
-    } else {
-      array[index][field] = value;
-    }
+    const newArray = [...sectionArray];
+    newArray[index] = {
+      ...newArray[index],
+      [field]: (field === "description" && typeof value === "string") ? [value] : value
+    };
 
-    setStylesData({
-      ...stylesData,
-      [currentStyleId]: newData
-    });
+    setStylesData(prev => ({
+      ...prev,
+      [currentStyleId]: {
+        ...currentData,
+        [section]: newArray
+      }
+    }));
   };
 
   const addItem = (section: keyof ResumeData, template: any) => {
-    const newData = { ...currentData };
-    (newData[section] as any[]).push(template);
-    setStylesData({
-      ...stylesData,
-      [currentStyleId]: newData
-    });
+    const sectionArray = currentData[section] as any[];
+    setStylesData(prev => ({
+      ...prev,
+      [currentStyleId]: {
+        ...currentData,
+        [section]: [...sectionArray, template]
+      }
+    }));
   };
 
   const removeItem = (section: keyof ResumeData, index: number) => {
-    const newData = { ...currentData };
-    (newData[section] as any[]).splice(index, 1);
-    setStylesData({
-      ...stylesData,
-      [currentStyleId]: newData
-    });
+    const sectionArray = currentData[section] as any[];
+    setStylesData(prev => ({
+      ...prev,
+      [currentStyleId]: {
+        ...currentData,
+        [section]: sectionArray.filter((_, i) => i !== index)
+      }
+    }));
   };
 
   const printResume = () => {
@@ -263,34 +280,29 @@ export default function ResumeEditor() {
 
   const downloadPDF = async () => {
     const html2pdf = (await import('html2pdf.js')).default;
-    const iframe = iframeRef.current;
-    if (!iframe) return;
 
-    const element = iframe.contentDocument?.documentElement;
-    if (element) {
-      const opt = {
-        margin: 0,
-        filename: `${currentData.personalInfo.name}_Resume.pdf`,
-        image: { type: 'jpeg' as const, quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          letterRendering: true,
-          logging: false
-        },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const }
-      };
+    let html = "";
+    if (currentStyleId === "1") html = renderStyle1(currentData, lang);
+    else if (currentStyleId === "2") html = renderStyle2(currentData, lang);
+    else if (currentStyleId === "3") html = renderStyle3(currentData, lang);
+    else if (currentStyleId === "4") html = renderStyle4(currentData, lang);
 
-      // Ensure images are loaded before capturing
-      const images = element.getElementsByTagName('img');
-      const promises = Array.from(images).map(img => {
-        if (img.complete) return Promise.resolve();
-        return new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
-      });
+    const opt = {
+      margin: 0,
+      filename: `${currentData.personalInfo.name}_Resume.pdf`,
+      image: { type: 'jpeg' as const, quality: 1.0 },
+      html2canvas: {
+        scale: 3,
+        useCORS: true,
+        letterRendering: true,
+        logging: false,
+      },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const }
+    };
 
-      await Promise.all(promises);
-      html2pdf().set(opt).from(element).save();
-    }
+    // Create a temporary container to hold the HTML
+    // This ensures html2canvas only sees the resume styles and not the main app's oklch styles
+    const worker = html2pdf().set(opt).from(html).save();
   };
 
   const downloadDocx = async () => {
@@ -299,10 +311,34 @@ export default function ResumeEditor() {
       const iframe = iframeRef.current;
       if (!iframe) return;
 
-      const htmlContent = iframe.contentDocument?.documentElement.outerHTML;
-      if (!htmlContent) return;
+      const doc = iframe.contentDocument;
+      if (!doc) return;
 
-      // html-docx-js-typescript expects a full HTML string
+      // Get the .a4-page content specifically
+      const element = doc.querySelector('.a4-page');
+      if (!element) return;
+
+      // Create a clean HTML document for DOCX conversion
+      const htmlContent = `
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <meta charset="utf-8">
+            <style>
+              body { font-family: 'Arial', sans-serif; }
+              ${Array.from(doc.styleSheets).map(sheet => {
+        try {
+          return Array.from(sheet.cssRules).map(rule => rule.cssText).join('\n');
+        } catch (e) { return ''; }
+      }).join('\n')}
+            </style>
+          </head>
+          <body>
+            ${element.outerHTML}
+          </body>
+        </html>
+      `;
+
       const blob = await asBlob(htmlContent, {
         orientation: 'portrait',
         margins: { top: 720, right: 720, bottom: 720, left: 720 },
@@ -373,17 +409,9 @@ export default function ResumeEditor() {
           </div>
 
           <div className="space-y-3">
-            <button onClick={printResume} className="action-btn w-full flex items-center justify-center gap-2 bg-card border border-border text-foreground py-3 px-4 rounded-xl text-sm font-semibold hover:bg-accent transition-all">
+            <button onClick={printResume} className="action-btn w-full flex items-center justify-center gap-2 bg-primary text-white py-3 px-4 rounded-xl text-sm font-semibold hover:opacity-90 shadow-lg dark:shadow-none transition-all">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
               {UI_TRANSLATIONS[lang].print}
-            </button>
-            <button onClick={downloadPDF} className="action-btn w-full flex items-center justify-center gap-2 bg-primary text-white py-3 px-4 rounded-xl text-sm font-semibold hover:opacity-90 shadow-lg dark:shadow-none transition-all">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-              {UI_TRANSLATIONS[lang].downloadPdf}
-            </button>
-            <button onClick={downloadDocx} className="action-btn w-full flex items-center justify-center gap-2 bg-emerald-600 text-white py-3 px-4 rounded-xl text-sm font-semibold hover:bg-emerald-700 shadow-lg dark:shadow-none transition-all">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-              {UI_TRANSLATIONS[lang].downloadDocx}
             </button>
           </div>
         </div>
@@ -731,6 +759,77 @@ export default function ResumeEditor() {
               </div>
             </details>
           )}
+
+          {/* Projects */}
+          {currentConfig.features.hasProjects && (
+            <details className="bg-card rounded-2xl shadow-sm border border-border group" open>
+              <summary className="p-6 flex justify-between items-center select-none">
+                <h2 className="text-sm font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-indigo-500"></span> {UI_TRANSLATIONS[lang].projects}
+                </h2>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs text-muted-foreground font-normal">{currentData.projects?.length || 0} {UI_TRANSLATIONS[lang].items}</span>
+                  <svg className="arrow w-5 h-5 text-muted-foreground transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+              </summary>
+              <div className="px-6 pb-6 pt-2">
+                <div className="space-y-6">
+                  {currentData.projects?.map((item, index) => (
+                    <div key={index} className="relative pl-4 border-l-2 border-border hover:border-primary transition-colors">
+                      <div className="floating-input-group mb-0">
+                        <input type="text" value={item.title} onChange={(e) => handleArrayChange('projects', index, 'title', e.target.value)} className="floating-input" placeholder=" " />
+                        <label className="floating-label">{UI_TRANSLATIONS[lang].jobTitle}</label>
+                      </div>
+                      <div className="floating-input-group mb-0">
+                        <input type="text" value={item.subtitle} onChange={(e) => handleArrayChange('projects', index, 'subtitle', e.target.value)} className="floating-input" placeholder=" " />
+                        <label className="floating-label">{UI_TRANSLATIONS[lang].organization}</label>
+                      </div>
+                      <div className="floating-input-group mb-0">
+                        <input type="text" value={item.date} onChange={(e) => handleArrayChange('projects', index, 'date', e.target.value)} className="floating-input" placeholder=" " />
+                        <label className="floating-label">{UI_TRANSLATIONS[lang].dateRange}</label>
+                      </div>
+                      <div className="floating-input-group mb-0">
+                        <textarea value={item.description} onChange={(e) => handleArrayChange('projects', index, 'description', e.target.value)} className="floating-input resize-none" rows={2} placeholder=" "></textarea>
+                        <label className="floating-label">{UI_TRANSLATIONS[lang].description}</label>
+                      </div>
+                      <button onClick={() => removeItem('projects', index)} className="absolute top-0 -right-2 p-1 text-muted-foreground hover:text-red-500 transition-colors">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <button onClick={() => addItem('projects', { title: "", subtitle: "", date: "", description: "" })} className="mt-4 w-full py-2 border-2 border-dashed border-border rounded-xl text-sm font-medium text-muted-foreground hover:border-primary hover:text-primary transition-all">+ Add Project</button>
+              </div>
+            </details>
+          )}
+
+          {/* Activities */}
+          {currentConfig.features.hasActivities && (
+            <details className="bg-card rounded-2xl shadow-sm border border-border group" open>
+              <summary className="p-6 flex justify-between items-center select-none">
+                <h2 className="text-sm font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-teal-500"></span> {UI_TRANSLATIONS[lang].activities}
+                </h2>
+                <svg className="arrow w-5 h-5 text-muted-foreground transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+              </summary>
+              <div className="px-6 pb-6 pt-2">
+                <div className="space-y-4">
+                  {currentData.activities?.map((item, index) => (
+                    <div key={index} className="flex gap-4 items-end group">
+                      <div className="floating-input-group mb-0 flex-grow">
+                        <input type="text" value={item.name} onChange={(e) => handleArrayChange('activities', index, 'name', e.target.value)} className="floating-input" placeholder=" " />
+                        <label className="floating-label">Activity Name</label>
+                      </div>
+                      <button onClick={() => removeItem('activities', index)} className="mb-2 text-muted-foreground hover:text-red-500 transition-colors">
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <button onClick={() => addItem('activities', { name: "" })} className="mt-4 w-full py-2 border-2 border-dashed border-border rounded-xl text-sm font-medium text-muted-foreground hover:border-primary hover:text-primary transition-all">+ Add Activity</button>
+              </div>
+            </details>
+          )}
         </div>
       </main>
 
@@ -760,28 +859,54 @@ export default function ResumeEditor() {
 
       {/* Mobile Preview Modal */}
       <div id="mobile-preview" className="hidden fixed inset-0 bg-background z-50 lg:hidden flex flex-col">
-        <header className="flex items-center justify-between p-4 border-b border-border">
-          <h2 className="text-lg font-bold text-foreground">{UI_TRANSLATIONS[lang].preview}</h2>
-          <button
-            onClick={() => document.getElementById('mobile-preview')?.classList.add('hidden')}
-            className="p-2 text-foreground"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
-          </button>
+        <header className="flex items-center justify-between p-4 border-b border-border bg-card">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => document.getElementById('mobile-preview')?.classList.add('hidden')}
+              className="p-2 text-foreground hover:bg-secondary rounded-full transition-colors"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <h2 className="text-lg font-bold text-foreground">{UI_TRANSLATIONS[lang].preview}</h2>
+          </div>
+
+          <div className="flex items-center gap-2 bg-secondary rounded-lg p-1">
+            <button
+              onClick={() => setZoom(prev => Math.max(0.3, prev - 0.1))}
+              className="w-8 h-8 flex items-center justify-center text-foreground hover:bg-background rounded-md transition-all"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 12H4" /></svg>
+            </button>
+            <span className="text-xs font-bold w-12 text-center">{Math.round(zoom * 100)}%</span>
+            <button
+              onClick={() => setZoom(prev => Math.min(1.5, prev + 0.1))}
+              className="w-8 h-8 flex items-center justify-center text-foreground hover:bg-background rounded-md transition-all"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" /></svg>
+            </button>
+          </div>
         </header>
-        <div className="flex-1 p-4 bg-secondary overflow-auto flex justify-center">
-          <div className="w-full max-w-[210mm] aspect-[1/1.414] bg-white shadow-xl">
+
+        <div className="flex-1 bg-secondary overflow-auto relative p-4 touch-pan-x touch-pan-y">
+          <div
+            className="mx-auto bg-white shadow-2xl origin-top transition-transform duration-200"
+            style={{
+              width: '210mm',
+              height: '297mm',
+              transform: `scale(${zoom})`,
+              marginBottom: `calc(297mm * (${zoom} - 1))`
+            }}
+          >
             <iframe
               id="mobile-iframe"
-              className="w-full h-full border-none"
+              className="w-full h-full border-none pointer-events-none"
               title="Mobile Resume Preview"
             ></iframe>
           </div>
         </div>
-        <div className="p-4 border-t border-border flex flex-wrap gap-3">
-          <button onClick={printResume} className="flex-1 min-w-[120px] py-3 bg-secondary text-foreground rounded-xl font-semibold">{UI_TRANSLATIONS[lang].print}</button>
-          <button onClick={downloadPDF} className="flex-1 min-w-[120px] py-3 bg-primary text-white rounded-xl font-semibold">PDF</button>
-          <button onClick={downloadDocx} className="flex-1 min-w-[120px] py-3 bg-emerald-600 text-white rounded-xl font-semibold">DOCX</button>
+
+        <div className="p-4 border-t border-border bg-card flex flex-wrap gap-3">
+          <button onClick={printResume} className="w-full py-3 bg-primary text-white rounded-xl font-semibold text-sm">{UI_TRANSLATIONS[lang].print}</button>
         </div>
       </div>
     </div>

@@ -5,34 +5,43 @@ const i18n: Record<string, Record<string, string>> = {
         about: "About Profile",
         experience: "Experience",
         education: "Education",
-        skills: "Expertise",
+        skills: "Skills",
         languages: "Languages",
         contact: "Contact",
         present: "Present",
         achievement: "Achievement",
-        reference: "Reference"
+        reference: "Reference",
+        projects: "Projects",
+        recognition: "Recognition",
+        activities: "Activities"
     },
     FR: {
         about: "Profil",
         experience: "Expérience Professionnelle",
         education: "Formation",
-        skills: "Expertise",
+        skills: "Compétences",
         languages: "Langues",
         contact: "Contact",
         present: "Présent",
         achievement: "Réalisations",
-        reference: "Références"
+        reference: "Références",
+        projects: "Projets",
+        recognition: "Reconnaissance",
+        activities: "Activités"
     },
     AR: {
-        about: "نبذة عني",
-        experience: "الخبرات العملية",
-        education: "المؤهلات العلمية",
-        skills: "الخبرات",
+        about: "نبذة تعريفية",
+        experience: "الخبرات المهنية",
+        education: "المؤهلات الأكاديمية",
+        skills: "المهارات",
         languages: "اللغات",
-        contact: "معلومات الاتصال",
-        present: "الحاضر",
-        achievement: "الإنجازات",
-        reference: "المراجع"
+        contact: "بيانات الاتصال",
+        present: "حتى الآن",
+        achievement: "الجوائز والإنجازات",
+        reference: "المعرفون",
+        projects: "المشاريع المنجزة",
+        recognition: "الجوائز والتقدير",
+        activities: "الأنشطة الإضافية"
     }
 };
 
@@ -66,7 +75,7 @@ export function renderStyle1(data: ResumeData, lang = 'EN') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${data.personalInfo.name} - Resume</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: '${isAr ? 'Cairo' : 'Roboto'}', sans-serif; }
@@ -176,7 +185,7 @@ export function renderStyle2(data: ResumeData, lang = 'EN') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${data.personalInfo.name} - Resume</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: '${isAr ? 'Cairo' : 'Roboto'}', sans-serif; }
@@ -363,7 +372,7 @@ export function renderStyle4(data: ResumeData, lang = 'EN') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${data.personalInfo.name} - Resume</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Roboto', sans-serif; }
@@ -498,8 +507,8 @@ export function renderStyle4(data: ResumeData, lang = 'EN') {
     `;
 }
 
-// Style 5 Template (Elegant Gold - Based on Uploaded Image)
-export function renderStyle5(data: ResumeData, lang = 'EN') {
+// Style 3 Template (Clean Emily - Based on Image)
+export function renderStyle3(data: ResumeData, lang = 'EN') {
     const t = getTranslations(lang);
     const dir = getDir(lang);
     const align = getAlign(lang);
@@ -512,205 +521,142 @@ export function renderStyle5(data: ResumeData, lang = 'EN') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${data.personalInfo.name} - Resume</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { 
-            font-family: '${isAr ? 'Cairo' : 'Roboto'}', sans-serif; 
-            background-color: #f3f4f6;
-            color: #333;
-        }
-        h1, h2, h3 { font-family: '${isAr ? 'Cairo' : 'Oswald'}', sans-serif; }
+        body { font-family: '${isAr ? 'Cairo' : 'Inter'}', sans-serif; }
         @page { size: A4; margin: 0; }
-        .a4-page { 
-            width: 210mm; 
-            min-height: 297mm; 
-            margin: 0 auto; 
-            background: #f9f9f9; 
-            padding: 60px; 
-            box-sizing: border-box; 
-            position: relative;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-        }
-        @media print { 
-            .a4-page { 
-                width: 100%; 
-                height: 100%; 
-                box-shadow: none; 
-                padding: 40px; 
-                background: #f9f9f9;
-            } 
-        }
+        .a4-page { width: 210mm; min-height: 297mm; margin: 0 auto; background: white; padding: 50px; box-sizing: border-box; }
+        @media print { .a4-page { width: 100%; height: 100%; box-shadow: none; padding: 40px; } }
         
-        .accent-box {
-            width: 40px;
-            height: 12px;
-            background-color: #c5a02a;
-            display: inline-block;
-            margin-right: 10px;
-        }
-
-        .accent-box-top-right {
-            width: 15px;
-            height: 60px;
-            background-color: #c5a02a;
-            position: absolute;
-            top: 60px;
-            right: 0;
-        }
-
-        .vertical-line {
-            border-left: 1px solid #ccc;
-            height: 100%;
-            position: absolute;
-            left: 35%;
-            top: 180px;
-            bottom: 60px;
-        }
-
         .section-title {
+            font-size: 1.1rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.1em;
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-
-        .name-header {
-            font-size: 3.5rem;
-            font-weight: 400;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            line-height: 1;
-            margin-bottom: 10px;
-        }
-
-        .subtitle-header {
-            font-size: 1rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-        }
-
-        .contact-item {
-            margin-bottom: 15px;
-            font-size: 0.85rem;
-        }
-
-        .contact-label {
-            font-weight: 700;
-            margin-bottom: 5px;
-            display: block;
-        }
-
-        .content-section {
-            margin-bottom: 40px;
-        }
-
-        .date-text {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 15px;
-            display: block;
+            color: #1a1a1a;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.5rem;
         }
     </style>
 </head>
-<body class="flex justify-center items-start min-h-screen py-10 print:py-0 ${align}">
-    <div class="a4-page print:shadow-none">
-        <div class="accent-box-top-right"></div>
+<body class="bg-gray-50 flex justify-center items-start min-h-screen py-10 print:py-0 ${align}">
+    <div class="a4-page shadow-xl print:shadow-none text-gray-800">
         
         <!-- HEADER -->
-        <header class="mb-20">
-            <h1 class="name-header">${data.personalInfo.name}</h1>
-            <div class="subtitle-header">
-                <div class="accent-box"></div>
-                ${data.personalInfo.title}
+        <header class="mb-12">
+            <h1 class="text-5xl font-bold uppercase tracking-tight text-gray-900 mb-2">${data.personalInfo.name}</h1>
+            <p class="text-xl text-gray-600 font-medium mb-4">${data.personalInfo.title}</p>
+            <div class="flex flex-wrap gap-4 text-sm text-gray-400 font-medium">
+                <span>${data.personalInfo.phone}</span>
+                <span>•</span>
+                <span>${data.personalInfo.email}</span>
+                ${data.personalInfo.website ? `<span>•</span><span>${data.personalInfo.website}</span>` : ''}
             </div>
         </header>
 
-        <div class="grid grid-cols-12 gap-10 relative">
+        <div class="grid grid-cols-12 gap-12">
             <!-- LEFT COLUMN -->
-            <div class="col-span-4 pr-4">
-                <section class="mb-10">
-                    <h2 class="section-title">${t.contact}</h2>
-                    <div class="contact-item">
-                        <span class="contact-label">${data.personalInfo.phone}</span>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-label">${data.personalInfo.email}</span>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-label">${data.personalInfo.location}</span>
-                    </div>
-                    ${data.personalInfo.website ? `
-                    <div class="contact-item">
-                        <span class="contact-label">${data.personalInfo.website}</span>
-                    </div>
-                    ` : ''}
-                </section>
-
-                <section class="mb-10">
-                    <h2 class="section-title">${t.skills}</h2>
-                    <ul class="space-y-2 text-sm">
-                        ${data.skills.map(skill => `<li>${skill.name}</li>`).join('')}
-                    </ul>
-                </section>
-
-                <section class="mb-10">
-                    <h2 class="section-title">${t.languages}</h2>
-                    <ul class="space-y-2 text-sm">
-                        ${data.languages.map(lang => `<li>${lang.name} - ${lang.proficiency}</li>`).join('')}
-                    </ul>
-                </section>
-            </div>
-
-            <!-- VERTICAL LINE -->
-            <div class="vertical-line"></div>
-
-            <!-- RIGHT COLUMN -->
-            <div class="col-span-8 pl-10">
-                <section class="content-section">
-                    <h2 class="section-title">${t.about}</h2>
-                    <p class="text-sm leading-relaxed text-gray-700">
-                        ${data.about}
-                    </p>
-                </section>
-
-                <section class="content-section">
-                    <h2 class="section-title">${t.experience}</h2>
-                    ${data.experience.map(job => `
-                    <div class="mb-8">
-                        <span class="date-text">${job.date}</span>
-                        <h3 class="font-bold text-lg mb-1">${job.title}</h3>
-                        <div class="text-sm font-medium text-gray-600 mb-2">${job.company}</div>
-                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
-                            ${job.description.map(d => `<li>${d}</li>`).join('')}
-                        </ul>
-                    </div>
-                    `).join('')}
-                </section>
-
-                <section class="content-section">
+            <div class="col-span-4 space-y-10">
+                <!-- EDUCATION -->
+                <section>
                     <h2 class="section-title">${t.education}</h2>
                     ${data.education.map(edu => `
                     <div class="mb-4">
-                        <span class="date-text">${edu.date}</span>
-                        <h3 class="font-bold text-lg mb-1">${edu.degree}</h3>
-                        <div class="text-sm text-gray-600">${edu.school}</div>
+                        <div class="font-bold text-gray-900 text-sm">${edu.school}</div>
+                        <div class="text-xs text-gray-600">${edu.degree}</div>
+                        <div class="text-[10px] text-gray-400 mt-1">${edu.date}</div>
                     </div>
                     `).join('')}
                 </section>
+
+                <!-- SKILLS -->
+                <section>
+                    <h2 class="section-title">${t.skills}</h2>
+                    <div class="space-y-4">
+                        ${Array.from(new Set(data.skills.map(s => s.level))).map(level => `
+                        <div>
+                            <h3 class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">${level}</h3>
+                            <ul class="text-xs text-gray-600 space-y-1">
+                                ${data.skills.filter(s => s.level === level).map(s => `<li>${s.name}</li>`).join('')}
+                            </ul>
+                        </div>
+                        `).sort().join('')}
+                    </div>
+                </section>
+
+                <!-- RECOGNITION -->
+                ${data.achievements && data.achievements.length > 0 ? `
+                <section>
+                    <h2 class="section-title">${t.recognition}</h2>
+                    <div class="space-y-4">
+                        ${data.achievements.map(ach => `
+                        <div>
+                            <div class="font-bold text-gray-900 text-xs">${ach.title}</div>
+                            <div class="text-[10px] text-gray-600">${ach.subtitle}</div>
+                        </div>
+                        `).join('')}
+                    </div>
+                </section>
+                ` : ''}
+
+                <!-- ACTIVITIES -->
+                ${data.activities && data.activities.length > 0 ? `
+                <section>
+                    <h2 class="section-title">${t.activities}</h2>
+                    <ul class="text-xs text-gray-600 space-y-1">
+                        ${data.activities.map(act => `<li>${act.name}</li>`).join('')}
+                    </ul>
+                </section>
+                ` : ''}
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="col-span-8 space-y-10">
+                <!-- EXPERIENCE -->
+                <section>
+                    <h2 class="section-title">${t.experience}</h2>
+                    <div class="space-y-8">
+                        ${data.experience.map(job => `
+                        <div>
+                            <div class="flex justify-between items-baseline mb-1">
+                                <h3 class="text-sm font-bold text-gray-900">${job.title} | ${job.company}</h3>
+                            </div>
+                            <div class="text-[10px] text-gray-400 italic mb-2">${job.date}</div>
+                            <ul class="list-none text-xs text-gray-600 space-y-1">
+                                ${job.description.map(d => `<li>${d}</li>`).join('')}
+                            </ul>
+                        </div>
+                        `).join('')}
+                    </div>
+                </section>
+
+                <!-- PROJECTS -->
+                ${data.projects && data.projects.length > 0 ? `
+                <section>
+                    <h2 class="section-title">${t.projects}</h2>
+                    <div class="space-y-8">
+                        ${data.projects.map(proj => `
+                        <div>
+                            <div class="flex justify-between items-baseline mb-1">
+                                <h3 class="text-sm font-bold text-gray-900">${proj.title} | ${proj.subtitle}</h3>
+                            </div>
+                            <div class="text-[10px] text-gray-400 italic mb-2">${proj.date}</div>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                ${proj.description}
+                            </p>
+                        </div>
+                        `).join('')}
+                    </div>
+                </section>
+                ` : ''}
             </div>
         </div>
-
-        <footer class="absolute bottom-10 left-60 right-10 flex justify-between items-center text-sm font-bold uppercase tracking-widest">
-            <span>Sincerely,</span>
-            <span>${data.personalInfo.name}</span>
-        </footer>
     </div>
 </body>
 </html>
     `;
 }
+
+

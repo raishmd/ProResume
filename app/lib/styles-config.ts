@@ -9,6 +9,8 @@ export interface StyleConfig {
         hasAchievements: boolean;
         hasReferences: boolean;
         hasProfessionalTechnicalSkills: boolean;
+        hasProjects: boolean;
+        hasActivities: boolean;
     };
 }
 
@@ -21,6 +23,8 @@ export const STYLES_CONFIG: Record<string, StyleConfig> = {
             hasAchievements: false,
             hasReferences: false,
             hasProfessionalTechnicalSkills: false,
+            hasProjects: false,
+            hasActivities: false,
         },
         defaultData: {
             personalInfo: {
@@ -64,6 +68,8 @@ export const STYLES_CONFIG: Record<string, StyleConfig> = {
             hasAchievements: true,
             hasReferences: true,
             hasProfessionalTechnicalSkills: false,
+            hasProjects: false,
+            hasActivities: false,
         },
         defaultData: {
             personalInfo: {
@@ -117,6 +123,77 @@ export const STYLES_CONFIG: Record<string, StyleConfig> = {
             ]
         }
     },
+    "3": {
+        id: "3",
+        name: "Clean (Emily)",
+        features: {
+            hasWebsite: true,
+            hasAchievements: true,
+            hasReferences: false,
+            hasProfessionalTechnicalSkills: true,
+            hasProjects: true,
+            hasActivities: true,
+        },
+        defaultData: {
+            personalInfo: {
+                name: "Emily Su",
+                title: "UX Designer",
+                email: "emilyemsu@cmu.edu",
+                phone: "(408) 666-1679",
+                location: "Pittsburgh, PA",
+                website: "emilyemsu.com"
+            },
+            about: "",
+            experience: [
+                {
+                    title: "UX Design Intern",
+                    company: "Apple",
+                    date: "May 2017 - Aug 2017",
+                    description: ["Incoming UX Design Intern at Apple this summer."]
+                },
+                {
+                    title: "UX/UI Designer",
+                    company: "Iota Browser",
+                    date: "Sep 2016 - Current",
+                    description: ["Understanding how people search in mobile browsers and how to improve and augment their experience with searching. Branding and designing a cross-platform application with task groups, note-taking, and sharing."]
+                }
+            ],
+            education: [
+                {
+                    degree: "BS in Information Systems",
+                    school: "Carnegie Mellon University",
+                    date: "Expected May 2018"
+                }
+            ],
+            skills: [
+                { name: "Wireframing", level: "Design" },
+                { name: "Rapid Prototyping", level: "Design" },
+                { name: "Sketch", level: "Technical" },
+                { name: "HTML/CSS", level: "Technical" }
+            ],
+            languages: [],
+            achievements: [
+                {
+                    title: "Boeing UpLift DataVis Competition",
+                    subtitle: "First Place Winner",
+                    date: "",
+                    description: ""
+                }
+            ],
+            projects: [
+                {
+                    title: "UX Researcher and Designer",
+                    subtitle: "Fika",
+                    date: "Aug 2016 - Dec 2016",
+                    description: "Delivered design concept that allows newcomers to attend events around them and meet new people."
+                }
+            ],
+            activities: [
+                { name: "Alpha Kappa Psi" },
+                { name: "Asian Student Association" }
+            ]
+        }
+    },
     "4": {
         id: "4",
         name: "Modern (Michael)",
@@ -125,6 +202,8 @@ export const STYLES_CONFIG: Record<string, StyleConfig> = {
             hasAchievements: false,
             hasReferences: false,
             hasProfessionalTechnicalSkills: true,
+            hasProjects: false,
+            hasActivities: false,
         },
         defaultData: {
             personalInfo: {
@@ -159,50 +238,6 @@ export const STYLES_CONFIG: Record<string, StyleConfig> = {
             languages: [
                 { name: "English", proficiency: "Native" },
                 { name: "German", proficiency: "B1" }
-            ]
-        }
-    },
-    "5": {
-        id: "5",
-        name: "Elegant Gold (Matthew)",
-        features: {
-            hasWebsite: true,
-            hasAchievements: false,
-            hasReferences: false,
-            hasProfessionalTechnicalSkills: false,
-        },
-        defaultData: {
-            personalInfo: {
-                name: "Smith Matthew",
-                title: "UX Designer",
-                email: "youremail@email.com",
-                phone: "+1 123 456 7890",
-                location: "Country, City, Zip",
-                website: "www.website.com"
-            },
-            about: "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries.",
-            experience: [
-                {
-                    title: "Senior UX Designer",
-                    company: "Design Studio",
-                    date: "2020 - Present",
-                    description: ["Lorem ipsum is simply dummy text of the printing and typesetting industry.", "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."]
-                }
-            ],
-            education: [
-                {
-                    degree: "B.A. in Design",
-                    school: "University of Arts",
-                    date: "2016 - 2020"
-                }
-            ],
-            skills: [
-                { name: "UX Design", level: "Expert" },
-                { name: "UI Design", level: "Expert" },
-                { name: "Figma", level: "Advanced" }
-            ],
-            languages: [
-                { name: "English", proficiency: "Native" }
             ]
         }
     }
